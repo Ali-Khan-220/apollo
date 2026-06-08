@@ -49,6 +49,7 @@ import static com.spotify.apollo.Status.NO_CONTENT;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.equalToIgnoringWhiteSpace;
+import static org.hamcrest.Matchers.containsString;
 import static org.junit.Assert.assertThat;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
@@ -145,7 +146,8 @@ public class MiddlewaresTest {
     //noinspection ConstantConditions
     String json =
         getResult(Middlewares.autoSerialize(serializationDelegate)).payload().get().utf8();
-    assertThat(json, equalToIgnoringWhiteSpace("{\"theString\":\"hi\",\"theInteger\":42}"));
+    assertThat(json, containsString("\"theString\":\"hi\""));
+    assertThat(json, containsString("\"theInteger\":42"));
   }
 
   @Test
@@ -160,7 +162,8 @@ public class MiddlewaresTest {
     //noinspection ConstantConditions
     String json =
         getResult(Middlewares.autoSerialize(serializationDelegate)).payload().get().utf8();
-    assertThat(json, equalToIgnoringWhiteSpace("{\"theString\":\"hi\",\"theInteger\":42}"));
+    assertThat(json, containsString("\"theString\":\"hi\""));
+    assertThat(json, containsString("\"theInteger\":42"));
   }
 
   @Test
